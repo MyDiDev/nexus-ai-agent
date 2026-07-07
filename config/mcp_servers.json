@@ -1,0 +1,36 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "C:\\Users\\diego\\Documents\\Proyects\\AI_Proyects\\ai-agent"],
+      "description": "Acceso al sistema de archivos del proyecto"
+    },
+    "git": {
+      "command": "uvx",
+      "args": ["mcp-server-git", "--repository", "C:\\Users\\diego\\Documents\\Proyects\\AI_Proyects\\ai-agent"],
+      "description": "Control de versiones Git local"
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}" },
+      "description": "Gestión de repos, PRs e Issues de GitHub"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@executeautomation/playwright-mcp-server"],
+      "description": "Automatización web y pruebas E2E"
+    },
+    "tavily": {
+      "command": "npx",
+      "args": ["-y", "tavily-mcp@0.1.2"],
+      "env": { "TAVILY_API_KEY": "${TAVILY_API_KEY}" },
+      "description": "Búsqueda web optimizada para IA"
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"],
+      "description": "Descargar y leer páginas web"
+    }
+  }
+}
