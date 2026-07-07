@@ -1,7 +1,30 @@
-.env
+# Entornos virtuales y caché
 .venv/
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+ai_agent.egg-info/
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Logs y Caché local
 logs/
 *.log
 config/audio_cache/
+.agent_history
+
+# Archivos de prueba y guías (Sensibles / No de producción)
+testing_*.txt
+mcp_test_output.txt
+AGENTE_IA_DOCUMENTACION.md
+Arquitectura_MCP_Agente_IA.md
+sorting_playground/
+
+# OS specific
+.DS_Store
+Thumbs.db

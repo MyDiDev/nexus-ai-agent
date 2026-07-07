@@ -1,16 +1,10 @@
 # src/mcp/config.py
 import json
 import os
-import warnings
 from pathlib import Path
+from mcp.client.stdio import StdioServerParameters
+from google.adk.tools.mcp_tool.mcp_toolset import MCPToolset, StdioConnectionParams
 from dotenv import load_dotenv
-
-# Suprimir advertencias antes de importar el ADK
-warnings.filterwarnings("ignore")
-import logging
-logging.getLogger("google.adk").setLevel(logging.ERROR)
-
-from google.adk.tools.mcp_tool.mcp_toolset import MCPToolset, StdioServerParameters
 
 load_dotenv()
 
@@ -26,10 +20,12 @@ def get_mcp_tools() -> list:
         env = {k: os.path.expandvars(v) for k, v in server_config.get("env", {}).items()}
         
         toolset = MCPToolset(
-            connection_params=StdioServerParameters(
-                command=server_config["command"],
-                args=args,
-                env=env if env else None,
+            connection_params=StdioConnectionParams(
+                server_params=StdioServerParameters(
+                    command=server_config["command"],
+                    args=args,
+                    env=env if env else None,
+                )
             )
         )
         toolsets.append(toolset)
