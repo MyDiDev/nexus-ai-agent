@@ -96,14 +96,12 @@ async def main_loop():
                 status.update(f"[bold yellow]⠋ Executing MCP Tool:[/bold yellow] {tool_name} [dim]({tool_args})[/dim]", spinner="bouncingBar")
             
             try:
-                # Ejecutar el LLM y las herramientas
                 response, session_id = await run_agent_turn(user_input, session_id, on_tool_call=tool_callback)
             finally:
                 status.stop()
             
             console.print("\n")
             
-            # Animación Typewriter (Máquina de escribir) para el output Markdown
             from rich.live import Live
             import time
             text_so_far = ""
@@ -116,7 +114,6 @@ async def main_loop():
             
             console.print()
             
-            # Emitir respuesta por voz (solo un resumen si es muy largo)
             tts_text = response if len(response) < 400 else response[:400] + "... [The complete report is displayed on the screen]."
             on_task_complete(tts_text)
             
