@@ -2,19 +2,19 @@
 
 Nexus is an advanced, autonomous AI agent powered by **Google ADK** (Agent Development Kit), **Gemini 3.1 Flash Lite**, and **Model Context Protocol (MCP)**. Inspired by J.A.R.V.I.S., Nexus operates not as a chatbot, but as an operational system core capable of deep thinking, local code execution, web navigation, and autonomous task resolution.
 
-## ✨ Core Features
+## Core Features
 
 - **Autonomous Agentic Behavior**: Nexus takes action directly. It can create files, debug code, execute terminal commands, and navigate the web without waiting for step-by-step instructions.
 - **Model Context Protocol (MCP)**: Native integration with a suite of MCP servers:
-  - 📁 **Filesystem MCP**: Full read/write/edit access to the local workspace.
-  - 💻 **Terminal MCP**: Command-line execution in the host environment.
-  - 🌐 **Playwright MCP**: Headful browser automation for deep web research.
-  - 🐙 **Git & GitHub MCP**: Version control and repository management.
-  - 🔍 **Tavily & Fetch**: AI-optimized web search and content extraction.
+  - **Filesystem MCP**: Full read/write/edit access to the local workspace.
+  - **Terminal MCP**: Command-line execution in the host environment.
+  - **Playwright MCP**: Headful browser automation for deep web research.
+  - **Git & GitHub MCP**: Version control and repository management.
+  - **Tavily & Fetch**: AI-optimized web search and content extraction.
 - **High-Tech TUI (Terminal User Interface)**: Built with `rich` and `prompt_toolkit`, featuring real-time MCP tool execution logs, a bouncing-bar processing spinner, and a sci-fi typewriter effect for markdown output.
 - **Native Voice Feedback**: Integrated ElevenLabs TTS (Text-To-Speech) that runs completely natively in-memory via `pygame.mixer`, utilizing an efficient MD5 caching system to save API credits.
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - Python 3.11+ (Recommended 3.12)
@@ -52,7 +52,7 @@ Start the agent interactively:
 python main.py
 ```
 
-## 🛡️ Security Protocols
+## Security Protocols
 Nexus features a built-in safety net. While safe actions (reading, searching, creating files) happen autonomously, **critical destructive actions** (deleting directories, `git push`, global system changes) will trigger a TUI prompt requiring your explicit confirmation before execution.
 
 ## 📄 License
