@@ -12,7 +12,7 @@ import pygame
 try:
     pygame.mixer.init()
 except Exception as e:
-    print(f"[Audio System] Falló la inicialización del motor de audio: {e}")
+    print(f"[Audio System] Failed to initialize audio engine: {e}")
 
 def play_audio(audio_stream, blocking: bool = True) -> None:
     """Reproduce un stream de audio de forma nativa en memoria sin depender de reproductores externos."""
@@ -35,7 +35,7 @@ def play_audio(audio_stream, blocking: bool = True) -> None:
                 time.sleep(0.1)
                 
         except Exception as e:
-            print(f"[Audio Player] Error reproduciendo el audio: {e}")
+            print(f"[Audio Player] Error playing audio: {e}")
             
     if blocking:
         _play()

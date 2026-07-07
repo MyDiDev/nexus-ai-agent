@@ -17,12 +17,12 @@ console = Console()
 session_id = None
 
 COMMANDS = {
-    "/help": "Muestra esta ayuda",
-    "/clear": "Limpia la pantalla",
-    "/exit": "Sale del agente",
-    "/voice on": "Activa la voz",
-    "/voice off": "Desactiva la voz",
-    "/session new": "Inicia una nueva sesión",
+    "/help": "Show this help menu",
+    "/clear": "Clear the screen",
+    "/exit": "Exit the agent",
+    "/voice on": "Enable voice feedback",
+    "/voice off": "Disable voice feedback",
+    "/session new": "Start a new agent session",
 }
 
 style = Style.from_dict({
@@ -41,7 +41,7 @@ def show_header():
 def handle_command(cmd: str) -> bool:
     cmd = cmd.strip().lower()
     if cmd == "/help":
-        console.print("\n[bold]Comandos Disponibles:[/bold]")
+        console.print("\n[bold]Available Commands:[/bold]")
         for command, desc in COMMANDS.items():
             console.print(f"  [cyan]{command:<15}[/cyan] {desc}")
         console.print()
@@ -49,7 +49,7 @@ def handle_command(cmd: str) -> bool:
     elif cmd == "/clear":
         show_header(); return True
     elif cmd == "/exit":
-        console.print("\n[bold cyan]Nexus:[/bold cyan] [dim]Cerrando sistemas. Hasta pronto.[/dim]\n")
+        console.print("\n[bold cyan]Nexus:[/bold cyan] [dim]Shutting down systems. Goodbye.[/dim]\n")
         raise SystemExit(0)
     elif cmd == "/voice on":
         os.environ["VOICE_ENABLED"] = "true"
@@ -59,7 +59,7 @@ def handle_command(cmd: str) -> bool:
         console.print("[yellow]⚠ Voice feedback disabled.[/yellow]\n"); return True
     elif cmd == "/session new":
         global session_id; session_id = None
-        console.print("[blue]✔ Nueva sesión de agente inicializada.[/blue]\n"); return True
+        console.print("[blue]✔ New agent session initialized.[/blue]\n"); return True
     return False
 
 async def main_loop():
@@ -84,7 +84,7 @@ async def main_loop():
             
             console.print()
             # Animación de procesamiento estilo Jarvis
-            with console.status("[bold cyan]⠋ Procesando directiva y ejecutando protocolos...[/bold cyan]", spinner="bouncingBar"):
+            with console.status("[bold cyan]⠋ Processing directive and executing protocols...[/bold cyan]", spinner="bouncingBar"):
                 # Ejecutar el LLM y las herramientas
                 response, session_id = await run_agent_turn(user_input, session_id)
             
@@ -106,15 +106,15 @@ async def main_loop():
             console.print()
             
             # Emitir respuesta por voz (solo un resumen si es muy largo)
-            tts_text = response if len(response) < 400 else response[:400] + "... [El reporte completo está en pantalla]."
+            tts_text = response if len(response) < 400 else response[:400] + "... [The complete report is displayed on the screen]."
             on_task_complete(tts_text)
             
         except KeyboardInterrupt:
-            console.print("\n[yellow]Presiona Ctrl+C de nuevo o usa /exit para salir.[/yellow]\n")
+            console.print("\n[yellow]Press Ctrl+C again or type /exit to close.[/yellow]\n")
         except SystemExit:
             break
         except Exception as e:
-            console.print(f"\n[bold red]✖ Error del Sistema:[/bold red] {e}\n")
+            console.print(f"\n[bold red]✖ System Error:[/bold red] {e}\n")
 
 def run():
     try:

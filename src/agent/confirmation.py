@@ -25,13 +25,13 @@ def requires_confirmation(tool_name: str, tool_args: dict) -> bool:
 
 def ask_confirmation(action: str, details: str = "") -> bool:
     on_critical_action(action)
-    console.print(f"\n[bold yellow]ACCION CRITICA DETECTADA[/bold yellow]")
-    console.print(f"[yellow]Acción:[/yellow] {action}")
+    console.print(f"\n[bold yellow]CRITICAL ACTION DETECTED[/bold yellow]")
+    console.print(f"[yellow]Action:[/yellow] {action}")
     if details:
-        console.print(f"[dim]Detalles:[/dim] {details}")
-    confirmed = Confirm.ask("[bold]Confirmas esta accion?[/bold]", default=False)
+        console.print(f"[dim]Details:[/dim] {details}")
+    confirmed = Confirm.ask("[bold]Do you confirm this action?[/bold]", default=False)
     if confirmed:
-        console.print("[green]Acción aprobada[/green]")
+        console.print("[green]Action approved[/green]")
     else:
-        console.print("[red]Acción cancelada[/red]")
+        console.print("[red]Action cancelled[/red]")
     return confirmed
