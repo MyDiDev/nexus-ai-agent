@@ -13,6 +13,10 @@ from src.agent.runner import run_agent_turn
 from src.voice.events import on_greeting, on_task_complete
 
 warnings.filterwarnings("ignore")
+import logging
+logging.getLogger("LiteLLM").setLevel(logging.CRITICAL)
+logging.getLogger("litellm").setLevel(logging.CRITICAL)
+
 console = Console()
 session_id = None
 
