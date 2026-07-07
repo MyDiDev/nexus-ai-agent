@@ -12,7 +12,7 @@ warnings.filterwarnings("ignore", category=UserWarning)
 
 APP_NAME = "ai-agent"
 
-async def run_agent_turn(user_input: str, session_id: str = None):
+async def run_agent_turn(user_input: str, session_id: str = None, on_tool_call=None):
     """Ejecuta un turno del agente con el input del usuario."""
     if session_id is None:
         session_id = str(uuid.uuid4())
@@ -32,8 +32,18 @@ async def run_agent_turn(user_input: str, session_id: str = None):
     async for event in runner.run_async(
         user_id="local_user", session_id=session_id, new_message=message
     ):
+        if event.content and event.content.parts:
+            for part in event.content.parts:
+                # Interceptar llamadas a herramientas (function calls)
+                if hasattr(part, "function_call") and part.function_call:
+                    if on_tool_call:
+                        on_tool_call(part.function_call.name, part.function_call.args)
+                        
         if event.is_final_response():
             if event.content and event.content.parts:
-                response_text = event.content.parts[0].text
-                
+                # Solo extraer el texto, las function calls no tienen text
+                for part in event.content.parts:
+                    if hasattr(part, "text") and part.text:
+                        response_text += part.text
+
     return response_text, session_id

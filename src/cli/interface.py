@@ -83,10 +83,19 @@ async def main_loop():
                 handle_command(user_input); continue
             
             console.print()
-            # Animación de procesamiento estilo Jarvis
-            with console.status("[bold cyan]⠋ Processing directive and executing protocols...[/bold cyan]", spinner="bouncingBar"):
+            
+            from rich.status import Status
+            status = Status("[bold cyan]⠋ Processing directive and executing protocols...[/bold cyan]", spinner="bouncingBar")
+            status.start()
+            
+            def tool_callback(tool_name, tool_args):
+                status.update(f"[bold yellow]⠋ Executing MCP Tool:[/bold yellow] {tool_name} [dim]({tool_args})[/dim]", spinner="bouncingBar")
+            
+            try:
                 # Ejecutar el LLM y las herramientas
-                response, session_id = await run_agent_turn(user_input, session_id)
+                response, session_id = await run_agent_turn(user_input, session_id, on_tool_call=tool_callback)
+            finally:
+                status.stop()
             
             console.print("\n")
             
