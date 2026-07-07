@@ -2,7 +2,7 @@
 import json
 import os
 from pathlib import Path
-from google.adk.tools.mcp_tool.mcp_toolset import MCPToolset, StdioServerParameters
+from google.adk.tools.mcp_tool.mcp_toolset import MCPToolset, StdioConnectionParams
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -19,7 +19,7 @@ def get_mcp_tools() -> list:
         env = {k: os.path.expandvars(v) for k, v in server_config.get("env", {}).items()}
         
         toolset = MCPToolset(
-            connection_params=StdioServerParameters(
+            connection_params=StdioConnectionParams(
                 command=server_config["command"],
                 args=args,
                 env=env if env else None,

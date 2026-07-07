@@ -1,7 +1,7 @@
 # src/agent/core.py
 import os
 from google.adk.agents import Agent
-from google.adk.models.lite_llm import LiteLlm
+from google.adk.models.gemini import Gemini
 from dotenv import load_dotenv
 from src.mcp.config import get_mcp_tools
 from src.agent.prompts import SYSTEM_PROMPT
@@ -14,7 +14,7 @@ def create_agent() -> Agent:
     
     agent = Agent(
         name=os.getenv("AGENT_NAME", "Nexus"),
-        model=LiteLlm(model=f"gemini/{os.getenv('GEMINI_MODEL', 'gemini-2.0-flash')}"),
+        model=Gemini(model=os.getenv('GEMINI_MODEL', 'gemini-2.0-flash')),
         description="Agente autónomo multipropósito.",
         instruction=SYSTEM_PROMPT,
         tools=mcp_tools,
