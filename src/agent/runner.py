@@ -1,10 +1,14 @@
 # src/agent/runner.py
 import asyncio
 import uuid
+import warnings
 from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
 from src.agent.core import create_agent
+
+# Suprimir warnings experimentales de ADK para mantener la terminal limpia
+warnings.filterwarnings("ignore", category=UserWarning)
 
 APP_NAME = "ai-agent"
 
@@ -24,12 +28,12 @@ async def run_agent_turn(user_input: str, session_id: str = None):
     message = types.Content(role="user", parts=[types.Part(text=user_input)])
     response_text = ""
 
+    # Consumir el generador completamente para evitar GeneratorExit / OpenTelemetry Context errors
     async for event in runner.run_async(
         user_id="local_user", session_id=session_id, new_message=message
     ):
         if event.is_final_response():
             if event.content and event.content.parts:
                 response_text = event.content.parts[0].text
-                break
-
+                
     return response_text, session_id
