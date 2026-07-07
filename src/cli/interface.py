@@ -108,12 +108,10 @@ async def main_loop():
             import time
             text_so_far = ""
             
-            with Live(Panel(Markdown(text_so_far), title="[bold cyan]Nexus[/bold cyan]", title_align="left", border_style="cyan", padding=(1, 2)), refresh_per_second=30) as live:
+            with Live(Panel(Markdown(text_so_far), title="[bold cyan]Nexus[/bold cyan]", title_align="left", border_style="cyan", padding=(1, 2)), refresh_per_second=30, vertical_overflow="visible") as live:
                 for char in response:
                     text_so_far += char
-                    # Actualizar el panel con el texto parcial
                     live.update(Panel(Markdown(text_so_far), title="[bold cyan]Nexus[/bold cyan]", title_align="left", border_style="cyan", padding=(1, 2)))
-                    # Pequeño delay para el efecto
                     time.sleep(0.005)
             
             console.print()
