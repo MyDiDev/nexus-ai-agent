@@ -71,8 +71,8 @@ async def main_loop():
                 handle_command(user_input); continue
             
             console.print()
-            with console.status("[bold cyan]Nexus está pensando...[/bold cyan]", spinner="dots"):
-                response, session_id = await run_agent_turn(user_input, session_id)
+            console.print("[dim cyan]Nexus está pensando y actuando...[/dim cyan]")
+            response, session_id = await run_agent_turn(user_input, session_id)
             
             console.print(Panel(
                 Markdown(response),

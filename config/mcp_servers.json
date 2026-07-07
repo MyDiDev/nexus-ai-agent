@@ -6,7 +6,7 @@
       "description": "Acceso al sistema de archivos del proyecto"
     },
     "git": {
-      "command": "uvx.cmd",
+      "command": "uvx",
       "args": ["mcp-server-git", "--repository", "C:\\Users\\diego\\Documents\\Proyects\\AI_Proyects\\ai-agent"],
       "description": "Control de versiones Git local"
     },
@@ -19,6 +19,7 @@
     "playwright": {
       "command": "npx.cmd",
       "args": ["-y", "@executeautomation/playwright-mcp-server"],
+      "env": { "HEADLESS": "false" },
       "description": "Automatización web y pruebas E2E"
     },
     "tavily": {
@@ -28,7 +29,7 @@
       "description": "Búsqueda web optimizada para IA"
     },
     "fetch": {
-      "command": "uvx.cmd",
+      "command": "uvx",
       "args": ["mcp-server-fetch"],
       "description": "Descargar y leer páginas web"
     }
