@@ -82,20 +82,27 @@ async def main_loop():
             if user_input.startswith("/"):
                 handle_command(user_input); continue
             
-            console.print("\n[dim cyan]⚡ Nexus está procesando la tarea y ejecutando herramientas...[/dim cyan]")
+            console.print()
+            # Animación de procesamiento estilo Jarvis
+            with console.status("[bold cyan]⠋ Procesando directiva y ejecutando protocolos...[/bold cyan]", spinner="bouncingBar"):
+                # Ejecutar el LLM y las herramientas
+                response, session_id = await run_agent_turn(user_input, session_id)
             
-            # Ejecutar el LLM y las herramientas
-            response, session_id = await run_agent_turn(user_input, session_id)
-            
-            # Formatear la respuesta de forma profesional
             console.print("\n")
-            console.print(Panel(
-                Markdown(response),
-                title="[bold cyan]Nexus[/bold cyan]",
-                title_align="left",
-                border_style="cyan",
-                padding=(1, 2)
-            ))
+            
+            # Animación Typewriter (Máquina de escribir) para el output Markdown
+            from rich.live import Live
+            import time
+            text_so_far = ""
+            
+            with Live(Panel(Markdown(text_so_far), title="[bold cyan]Nexus[/bold cyan]", title_align="left", border_style="cyan", padding=(1, 2)), refresh_per_second=30) as live:
+                for char in response:
+                    text_so_far += char
+                    # Actualizar el panel con el texto parcial
+                    live.update(Panel(Markdown(text_so_far), title="[bold cyan]Nexus[/bold cyan]", title_align="left", border_style="cyan", padding=(1, 2)))
+                    # Pequeño delay para el efecto
+                    time.sleep(0.005)
+            
             console.print()
             
             # Emitir respuesta por voz (solo un resumen si es muy largo)
